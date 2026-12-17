@@ -1,0 +1,9 @@
+step,rows_before,rows_after,rows_removed,reason
+1. Remove exact duplicate rows,4269,4244,25,Exact duplicate records are repeated copies and do not add information.
+2. Remove reposted listings,4244,4180,64,Rows identical across all listing attributes except listing_id represent the same car reposted.
+3. Standardize categorical labels,4180,4180,0,"Normalize fuel case, M/A transmission codes, whitespace and Bangalore/New Delhi city variants."
+4. Convert numeric columns,4180,4180,0,Convert numeric fields explicitly; malformed text and blanks become NaN.
+5. Handle impossible values and extreme outliers,4180,4180,0,"Mark invalid year, negative/over-500k km, non-positive values and >100 lakh price as missing. 500k km and 100 lakh are conservative domain cut-offs; extreme but plausible values below them are retained."
+6. Review missing values,4180,4180,0,Retain rows with missing features. Electric engine_cc/mileage_kmpl nulls are structural; other feature gaps are imputed on training data only.
+7. Engineer five features,4180,4180,0,"Create six features: car_age, age_group, km_per_year, engine_litres, price_per_year and is_electric."
+8. Drop rows with missing target price,4180,4175,5,Price is the supervised target; rows without a valid target cannot train a price model.
